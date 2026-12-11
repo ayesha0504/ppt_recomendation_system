@@ -16,7 +16,7 @@
       "configurations": {
         "nonprivate": {
           "dp_enabled": false,
-          "sigma": null,
+          "epsilon": null,
           "video": "ngsim-i80/nonprivate/synthetic_video_h264.mp4",
           "density": "ngsim-i80/nonprivate/synthetic_density.png",
           "csv": "ngsim-i80/nonprivate/synthetic.csv",
@@ -31,7 +31,7 @@
         },
         "private": {
           "dp_enabled": true,
-          "sigma": 0.1,
+          "epsilon": 4,
           "video": "ngsim-i80/private/synthetic_video_h264.mp4",
           "density": "ngsim-i80/private/synthetic_density.png",
           "csv": "ngsim-i80/private/synthetic.csv",
@@ -55,7 +55,7 @@
       "configurations": {
         "nonprivate": {
           "dp_enabled": false,
-          "sigma": null,
+          "epsilon": null,
           "video": "ngsim-us101/nonprivate/synthetic_video_h264.mp4",
           "density": "ngsim-us101/nonprivate/synthetic_density.png",
           "csv": "ngsim-us101/nonprivate/synthetic.csv",
@@ -70,7 +70,7 @@
         },
         "private": {
           "dp_enabled": true,
-          "sigma": 0.1,
+          "epsilon": 116,
           "video": "ngsim-us101/private/synthetic_video_h264.mp4",
           "density": "ngsim-us101/private/synthetic_density.png",
           "csv": "ngsim-us101/private/synthetic.csv",
@@ -94,7 +94,7 @@
       "configurations": {
         "nonprivate": {
           "dp_enabled": false,
-          "sigma": null,
+          "epsilon": null,
           "video": "iot/nonprivate/synthetic_video_h264.mp4",
           "density": "iot/nonprivate/synthetic_density.png",
           "csv": "iot/nonprivate/synthetic.csv",
@@ -109,7 +109,7 @@
         },
         "private": {
           "dp_enabled": true,
-          "sigma": 0.1,
+          "epsilon": 10,
           "video": "iot/private/synthetic_video_h264.mp4",
           "density": "iot/private/synthetic_density.png",
           "csv": "iot/private/synthetic.csv",

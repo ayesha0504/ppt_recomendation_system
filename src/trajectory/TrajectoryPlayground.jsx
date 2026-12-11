@@ -3,9 +3,11 @@ import { Link } from "react-router-dom";
 import "./trajectory.css";
 
 const ROOT = `${import.meta.env.BASE_URL}trajectory-playground/`;
-const LEVELS = [
+const getLevels = (records) => [
   { id: "nonprivate", label: "Non-private" },
-  { id: "private", label: "Private (DP σ = 0.1)" },
+  { id: "private", label: typeof records?.private?.epsilon === "number"
+      ? `Private (ε = ${records.private.epsilon})`
+      : "Private" },
 ];
 const DATASETS = [
   { id: "ngsim-i80", label: "NGSIM I-80" },
@@ -53,7 +55,7 @@ function MediaCard({ title, src, type, alt }) {
 }
 
 function MetricBars({ records, metric }) {
-  const items = LEVELS.map((level) => ({ ...level, value: valueOf(records?.[level.id]?.metrics?.[metric.key]) }));
+  const items = getLevels(records).map((level) => ({ ...level, value: valueOf(records?.[level.id]?.metrics?.[metric.key]) }));
   const highest = Math.max(0, ...items.map((item) => item.value ?? 0));
   return (
     <div className="tp-bar-card">
@@ -95,6 +97,7 @@ export default function TrajectoryPlayground({ profile, setProfile, mode = "stan
   const dataset = manifest?.datasets?.[datasetId];
   const selection = dataset?.configurations?.[privacyId];
   const records = dataset?.configurations;
+  const LEVELS = getLevels(records);
   const realVideo = mediaUrl(dataset?.real?.video);
   const syntheticVideo = mediaUrl(selection?.video);
   const realDensity = mediaUrl(dataset?.real?.density);
@@ -170,9 +173,9 @@ export default function TrajectoryPlayground({ profile, setProfile, mode = "stan
           <span>Experiment</span>
           <strong>
             {selection?.dp_enabled === true
-              ? `DP enabled${typeof selection.sigma === "number"
-                  ? ` · σ = ${selection.sigma}`
-                  : " · σ not specified"}`
+              ? typeof selection.epsilon === "number"
+                  ? `ε = ${selection.epsilon}`
+                  : "Private · ε not specified"
               : selection?.dp_enabled === false
                 ? "Non-private baseline"
                 : "Not configured"}
